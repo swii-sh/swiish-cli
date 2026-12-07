@@ -30,7 +30,7 @@ Download the archive for your OS and architecture from [GitHub Releases](https:/
 ## Quick Start
 
 ```sh
-# 1. Authenticate in your browser via https://web.swii.sh/cli/auth
+# 1. Authenticate in your browser via https://console.swii.sh/cli/auth
 swiish login
 
 # 2. Check cached session
