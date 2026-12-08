@@ -39,19 +39,25 @@ swiish org use acme
 swiish status
 
 # 3. Expose a local service on https://my-app.acme.swii.sh
-swiish share :3000 --name my-app --org acme
+swiish share :3000 --scheme http --name my-app
 
 # 4. Or expose on a verified org custom domain: https://my-app.acme.com (no org slug)
-swiish share :3000 --name my-app --org acme --domain acme.com --tls
+swiish share :3000 --scheme http --name my-app --domain acme.com --tls
+
+# 5. Access a protected SSH or TCP portal with automatic browser SSO
+swiish access ssh ubuntu@prod-box
+swiish access tcp postgres --listen 127.0.0.1:5432
 ```
 
-### Multi-Org Commands
+### Commands
 
-- `swiish login [--org <slug>]` — sign in via browser and store an org-bound `swt1.` token locally.
+- `swiish login [--org <slug>]` — sign in via browser and store an org-bound `swt1.` token and settings locally.
 - `swiish org list` — list locally signed-in organizations (active org marked).
 - `swiish org use <slug>` — switch the default active organization.
 - `swiish org remove <slug>` — remove a stored organization profile.
-- `swiish share <local-addr> --name <name> [--org <slug>] [--domain <domain>]` — expose a local service on `<name>.<org>.swii.sh` or `<name>.<domain>`.
-- `swiish status` / `swiish logout` — inspect or clear cached credentials (override path with `SWIISH_CREDENTIALS_FILE`).
+- `swiish share <local-addr> --scheme <scheme> --name <name> [--org <slug>] [--domain <domain>]` — expose a local service on `<name>.<org>.swii.sh` or `<name>.<domain>`.
+- `swiish access <scheme> <portal> [flags]` — connect to a protected `ssh`, `tcp`, `tls`, `http`, or `proxy` portal (opens browser SSO automatically when required; supports interactive SSH with short-lived CA certs, `--listen <addr>`, and `--stdio` for `ProxyCommand`).
+- `swiish status` / `swiish logout (--org <slug> | --all)` — inspect or clear cached credentials (override paths with `SWIISH_CREDENTIALS_FILE` / `SWIISH_PORTAL_TOKENS_FILE`).
+- `swiish serve [--config <path>]` — run the gateway or overlay edge server.
 
 See [https://swii.sh/docs/](https://swii.sh/docs/) for SDKs, encrypted DNS TXT multitenancy, custom-domain TLS modes (`managed_acme`, `custom_acme`, `byoc`, `ssm`, `passthrough`), `swiish.yaml` edge nodes, and Auth Pole / OIDC configuration.
