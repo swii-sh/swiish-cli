@@ -44,7 +44,8 @@ swiish share :3000 --scheme http --name my-app
 # 4. Or expose on a verified org custom domain: https://my-app.acme.com (no org slug)
 swiish share :3000 --scheme http --name my-app --domain acme.com --tls
 
-# 5. Access a protected SSH or TCP portal with automatic browser SSO
+# 5. List active portals and access a protected SSH or TCP portal with automatic browser SSO
+swiish portals
 swiish access ssh ubuntu@prod-box
 swiish access tcp postgres --listen 127.0.0.1:5432
 ```
@@ -55,6 +56,7 @@ swiish access tcp postgres --listen 127.0.0.1:5432
 - `swiish org list` — list locally signed-in organizations (active org marked).
 - `swiish org use <slug>` — switch the default active organization.
 - `swiish org remove <slug>` — remove a stored organization profile.
+- `swiish portals [list] [--scheme <scheme>] [--json]` — list active portals available in your organization or realm.
 - `swiish share <local-addr> --scheme <scheme> --name <name> [--org <slug>] [--domain <domain>]` — expose a local service on `<name>.<org>.swii.sh` or `<name>.<domain>`.
 - `swiish access <scheme> <portal> [flags]` — connect to a protected `ssh`, `tcp`, `tls`, `http`, or `proxy` portal (opens browser SSO automatically when required; supports interactive SSH with short-lived CA certs, `--listen <addr>`, and `--stdio` for `ProxyCommand`).
 - `swiish status` / `swiish logout (--org <slug> | --all)` — inspect or clear cached credentials (override paths with `SWIISH_CREDENTIALS_FILE` / `SWIISH_PORTAL_TOKENS_FILE`).
