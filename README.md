@@ -1,6 +1,6 @@
 # swiish CLI
 
-Public binary releases for the `swiish` CLI — expose local services over Zero-Trust Network Access portals with automatic HTTPS, custom domains, and OIDC/Auth Pole authentication.
+Public binary releases for the `swiish` CLI — expose local services over strictly isolated, org-scoped Zero-Trust Network Access portals with automatic HTTPS, custom domains, and OIDC/Auth Pole authentication.
 
 ## Install
 
@@ -30,17 +30,28 @@ Download the archive for your OS and architecture from [GitHub Releases](https:/
 ## Quick Start
 
 ```sh
-# 1. Authenticate in your browser via https://console.swii.sh/cli/auth
-swiish login
+# 1. Authenticate in your browser for an organization via https://console.swii.sh/cli/auth
+swiish login --org acme
 
-# 2. Check cached session
+# 2. Manage multiple organizations locally (~/.config/swiish/credentials.json)
+swiish org list
+swiish org use acme
 swiish status
 
-# 3. Expose a local service on https://my-app.swii.sh
-swiish share :3000 --name my-app
+# 3. Expose a local service on https://my-app.acme.swii.sh
+swiish share :3000 --name my-app --org acme
 
-# 4. Or expose on your own domain with automatic ACME TLS
-swiish share :3000 --name my-app --tls --sni app.example.com
+# 4. Or expose on a verified org custom domain: https://my-app.acme.com (no org slug)
+swiish share :3000 --name my-app --org acme --domain acme.com --tls
 ```
 
-See [https://swii.sh/docs/](https://swii.sh/docs/) for SDKs, `swiish.yaml` edge nodes, and Auth Pole / OIDC configuration.
+### Multi-Org Commands
+
+- `swiish login [--org <slug>]` — sign in via browser and store an org-bound `swt1.` token locally.
+- `swiish org list` — list locally signed-in organizations (active org marked).
+- `swiish org use <slug>` — switch the default active organization.
+- `swiish org remove <slug>` — remove a stored organization profile.
+- `swiish share <local-addr> --name <name> [--org <slug>] [--domain <domain>]` — expose a local service on `<name>.<org>.swii.sh` or `<name>.<domain>`.
+- `swiish status` / `swiish logout` — inspect or clear cached credentials (override path with `SWIISH_CREDENTIALS_FILE`).
+
+See [https://swii.sh/docs/](https://swii.sh/docs/) for SDKs, encrypted DNS TXT multitenancy, custom-domain TLS modes (`managed_acme`, `custom_acme`, `byoc`, `ssm`, `passthrough`), `swiish.yaml` edge nodes, and Auth Pole / OIDC configuration.
