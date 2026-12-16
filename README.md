@@ -1,6 +1,6 @@
 # swiish CLI
 
-Public binary releases for the `swiish` CLI — expose local services over strictly isolated, org-scoped Zero-Trust Network Access portals with automatic HTTPS, custom domains, and OIDC/Auth Pole authentication.
+Public binary releases for the [swii.sh](https://swii.sh) (`swiish`) CLI — expose local services over strictly isolated, org-scoped Zero-Trust Network Access portals with automatic HTTPS, custom domains, and OIDC/Auth Pole authentication. See [docs](https://swii.sh/docs/), [SDKs](https://swii.sh/sdk/), and [comparisons](https://swii.sh/compare/).
 
 ## Install
 
